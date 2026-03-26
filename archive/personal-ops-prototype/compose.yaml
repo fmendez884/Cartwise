@@ -1,0 +1,63 @@
+services:
+  vikunja:
+    image: vikunja/vikunja:latest
+    container_name: personal-ops-vikunja
+    restart: unless-stopped
+    ports:
+      - "3456:3456"
+    environment:
+      TZ: ${TZ}
+      VIKUNJA_SERVICE_PUBLICURL: http://localhost:3456
+      VIKUNJA_DATABASE_TYPE: sqlite
+      VIKUNJA_DATABASE_PATH: /db/vikunja.db
+    volumes:
+      - ./data/vikunja/files:/app/vikunja/files:Z
+      - ./data/vikunja/db:/db:Z
+
+  mealie:
+    image: ghcr.io/mealie-recipes/mealie:latest
+    container_name: personal-ops-mealie
+    restart: unless-stopped
+    ports:
+      - "9925:9000"
+    environment:
+      ALLOW_SIGNUP: "false"
+      BASE_URL: http://localhost:9925
+      PUID: 1000
+      PGID: 1000
+      TZ: ${TZ}
+    volumes:
+      - ./data/mealie:/app/data:Z
+
+  actual:
+    image: actualbudget/actual-server:latest
+    container_name: personal-ops-actual
+    restart: unless-stopped
+    ports:
+      - "5006:5006"
+    environment:
+      TZ: ${TZ}
+    volumes:
+      - ./data/actual:/data:Z
+
+  sync-service:
+    build:
+      context: ./sync-service
+    container_name: personal-ops-sync
+    restart: unless-stopped
+    ports:
+      - "${SYNC_PORT:-8787}:8787"
+    depends_on:
+      - vikunja
+      - mealie
+      - actual
+    env_file:
+      - ./.env
+    environment:
+      GOOGLE_SERVICE_ACCOUNT_KEY_PATH: /app/config/google-service-account.json
+      SYNC_STATE_PATH: /app/data/runtime/state.json
+      FINANCE_CONFIG_PATH: /app/config/finance-events.json
+    volumes:
+      - ./config:/app/config:ro,Z
+      - ./data/runtime:/app/data/runtime:Z
+

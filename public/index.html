@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Personal Planner</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Desktop Planner</p>
+          <h1>Personal Planner</h1>
+          <p class="subtitle">Plan the next 14 days, then sync the important parts to Google Calendar.</p>
+        </div>
+        <div class="topbar-actions">
+          <button id="sync-button">Sync to Google Calendar</button>
+        </div>
+      </header>
+
+      <section class="panel tools-panel is-collapsed" data-panel="tools">
+        <div class="panel-header panel-header-toggle">
+          <div>
+            <h2>Data Tools</h2>
+            <p>Fallback and admin actions, minimized by default.</p>
+          </div>
+          <button type="button" class="ghost panel-toggle" data-toggle-panel="tools" aria-expanded="false">Show</button>
+        </div>
+        <div class="panel-body">
+          <div class="tools-grid">
+            <div class="catalog-live-actions">
+              <select id="stop-shop-target-select">
+                <option value="storefront">Stop &amp; Shop Storefront Mix</option>
+              </select>
+              <button id="import-stop-shop-crawl-button" type="button" class="ghost">Import Stop &amp; Shop Target</button>
+              <span
+                class="help-tip"
+                tabindex="0"
+                aria-label="What is a Stop and Shop target?"
+                data-tooltip="Imports one Stop & Shop product slice into the catalog, like the storefront mix or a department-shaped subset."
+              >?</span>
+              <p id="stop-shop-status">Stop &amp; Shop status unavailable.</p>
+            </div>
+            <div class="catalog-live-actions">
+              <select id="aldi-collection-select">
+                <option value="essentials">ALDI Starter Set</option>
+              </select>
+              <button id="import-aldi-collection-button" type="button" class="ghost">Import ALDI Set</button>
+              <span
+                class="help-tip"
+                tabindex="0"
+                aria-label="What is an Aldi set?"
+                data-tooltip="Imports one saved batch of real ALDI products, such as essentials, produce, dairy, protein, or pantry."
+              >?</span>
+              <p>Imports one saved ALDI product batch like essentials, produce, dairy, protein, or pantry.</p>
+            </div>
+            <div class="catalog-live-actions">
+              <select id="grocery-source-select">
+                <option value="aldi">ALDI</option>
+                <option value="stop_shop">Stop &amp; Shop</option>
+              </select>
+              <button id="search-source-button" type="button" class="ghost">Pull More Results</button>
+              <span
+                class="help-tip"
+                tabindex="0"
+                aria-label="What does pull more results do?"
+                data-tooltip="For Stop and Shop, this runs a live browser-backed search and imports matching products. For ALDI, it searches the smaller imported ALDI catalog."
+              >?</span>
+              <p>Use this to grow the catalog for a source. Stop &amp; Shop uses live search here.</p>
+            </div>
+            <div class="catalog-live-actions">
+              <button id="stop-shop-apify-button" class="ghost">Apify Fallback Search</button>
+              <span
+                class="help-tip"
+                tabindex="0"
+                aria-label="What is Apify fallback search?"
+                data-tooltip="Uses a third-party scraper actor as a backup search path. Keep this as a fallback, not the main Stop & Shop flow."
+              >?</span>
+            </div>
+          </div>
+          <p id="apify-status" class="catalog-status">Apify fallback disabled.</p>
+        </div>
+      </section>
+
+      <main class="layout">
+        <section class="panel grocery-panel" data-panel="grocery">
+          <div class="panel-header panel-header-toggle">
+            <h2>Grocery Storefront</h2>
+            <div class="panel-header-actions">
+              <p id="grocery-summary">No grocery items loaded yet.</p>
+              <button type="button" class="ghost panel-toggle" data-toggle-panel="grocery" aria-expanded="true">Hide</button>
+            </div>
+          </div>
+          <div class="panel-body grocery-workspace">
+            <aside class="grocery-filters">
+              <div class="filter-rail-head">
+                <h3>Browse</h3>
+                <button id="clear-grocery-filters" type="button" class="ghost">Clear Filters</button>
+              </div>
+              <label class="filter-group filter-search">
+                <span>Search</span>
+                <input id="grocery-search" type="search" placeholder="Search grocery items, brands, or retailers" />
+              </label>
+              <div class="filter-group">
+                <span>Retailer</span>
+                <select id="grocery-retailer">
+                  <option value="all">All Retailers</option>
+                </select>
+              </div>
+              <details class="filter-group filter-manager" open>
+                <summary>Category Groups</summary>
+                <div class="filter-manager-body">
+                  <select id="grocery-category-group-pool" multiple size="6" title="Available category groups"></select>
+                  <div class="filter-manager-actions">
+                    <button id="category-group-include-button" type="button" class="ghost compact">Include</button>
+                    <button id="category-group-exclude-button" type="button" class="ghost compact">Exclude</button>
+                    <button id="category-group-clear-button" type="button" class="ghost compact">Clear</button>
+                  </div>
+                  <div class="active-filter-group">
+                    <span>Including</span>
+                    <div id="grocery-category-group-include-chips" class="filter-chip-list"></div>
+                  </div>
+                  <div class="active-filter-group">
+                    <span>Excluding</span>
+                    <div id="grocery-category-group-exclude-chips" class="filter-chip-list"></div>
+                  </div>
+                </div>
+              </details>
+              <details class="filter-group filter-manager" open>
+                <summary>Leaf Categories</summary>
+                <div class="filter-manager-body">
+                  <select id="grocery-category-pool" multiple size="8" title="Available categories"></select>
+                  <div class="filter-manager-actions">
+                    <button id="category-include-button" type="button" class="ghost compact">Include</button>
+                    <button id="category-exclude-button" type="button" class="ghost compact">Exclude</button>
+                    <button id="category-clear-button" type="button" class="ghost compact">Clear</button>
+                  </div>
+                  <div class="active-filter-group">
+                    <span>Including</span>
+                    <div id="grocery-category-include-chips" class="filter-chip-list"></div>
+                  </div>
+                  <div class="active-filter-group">
+                    <span>Excluding</span>
+                    <div id="grocery-category-exclude-chips" class="filter-chip-list"></div>
+                  </div>
+                </div>
+              </details>
+              <details class="filter-group filter-manager">
+                <summary>Sources</summary>
+                <div class="filter-manager-body">
+                  <select id="grocery-source-surface-pool" multiple size="5" title="Available source surfaces"></select>
+                  <div class="filter-manager-actions">
+                    <button id="source-include-button" type="button" class="ghost compact">Include</button>
+                    <button id="source-exclude-button" type="button" class="ghost compact">Exclude</button>
+                    <button id="source-clear-button" type="button" class="ghost compact">Clear</button>
+                  </div>
+                  <div class="active-filter-group">
+                    <span>Including</span>
+                    <div id="grocery-source-include-chips" class="filter-chip-list"></div>
+                  </div>
+                  <div class="active-filter-group">
+                    <span>Excluding</span>
+                    <div id="grocery-source-exclude-chips" class="filter-chip-list"></div>
+                  </div>
+                </div>
+              </details>
+              <div class="filter-group">
+                <span>Focus</span>
+                <select id="grocery-filter">
+                  <option value="all">All Items</option>
+                  <option value="comparable">Comparable Only</option>
+                  <option value="unit-price">Has Unit Price</option>
+                  <option value="unparsed">Needs Parsing</option>
+                  <option value="sales">On Sale</option>
+                </select>
+              </div>
+              <div class="filter-group">
+                <span>Exclusions</span>
+                <select id="grocery-exclusion-filter">
+                  <option value="none">No Exclusions</option>
+                  <option value="exclude-sales">Exclude Sale Items</option>
+                  <option value="exclude-unparsed">Exclude Unparsed</option>
+                  <option value="exclude-unit-price">Exclude Unit Price Items</option>
+                </select>
+              </div>
+              <p id="grocery-search-status" class="catalog-status"></p>
+            </aside>
+
+            <section class="grocery-catalog-shell">
+              <div class="catalog-topbar">
+                <div class="catalog-head-copy">
+                  <h3>Catalog</h3>
+                  <p>Browse imported products and add them directly to your grocery list.</p>
+                </div>
+                <div class="catalog-controls">
+                  <button id="open-shopping-list" type="button" class="ghost">Grocery List</button>
+                  <select id="grocery-sort">
+                    <option value="retailer-title">Store + Name</option>
+                    <option value="price-low">Price: Low to High</option>
+                    <option value="price-high">Price: High to Low</option>
+                    <option value="recent">Recently Fetched</option>
+                    <option value="title">Name</option>
+                  </select>
+                  <select id="grocery-page-size">
+                    <option value="auto" selected>Auto</option>
+                    <option value="12">12 Per Page</option>
+                    <option value="24">24 Per Page</option>
+                    <option value="48">48 Per Page</option>
+                    <option value="96">96 Per Page</option>
+                    <option value="120">120 Per Page</option>
+                    <option value="240">240 Per Page</option>
+                    <option value="480">480 Per Page</option>
+                    <option value="720">720 Per Page</option>
+                    <option value="960">960 Per Page</option>
+                    <option value="all">Show All</option>
+                  </select>
+                </div>
+              </div>
+              <div class="catalog-footer">
+                <span id="catalog-active-filters" class="meta">No filters applied.</span>
+                <div class="catalog-pagination">
+                  <button id="catalog-prev-page" type="button" class="ghost">Previous</button>
+                  <span id="catalog-page-label" class="meta">Page 1</span>
+                  <button id="catalog-next-page" type="button" class="ghost">Next</button>
+                </div>
+              </div>
+              <div id="grocery-catalog" class="grocery-catalog"></div>
+            </section>
+
+          </div>
+        </section>
+
+        <section class="panel calendar-panel" data-panel="calendar">
+          <div class="panel-header panel-header-toggle">
+            <h2>Calendar Preview</h2>
+            <div class="panel-header-actions">
+              <p id="sync-status">No sync run yet.</p>
+              <button type="button" class="ghost panel-toggle" data-toggle-panel="calendar" aria-expanded="true">Hide</button>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div id="calendar-grid" class="calendar-grid"></div>
+          </div>
+        </section>
+
+        <section class="panel agenda-panel" data-panel="agenda">
+          <div class="panel-header panel-header-toggle">
+            <h2>Next 14 Days</h2>
+            <div class="panel-header-actions">
+              <p>Only near-term items stay in focus.</p>
+              <button type="button" class="ghost panel-toggle" data-toggle-panel="agenda" aria-expanded="true">Hide</button>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div id="agenda-list" class="agenda-list"></div>
+          </div>
+        </section>
+
+        <section class="panel form-panel is-collapsed" data-panel="planner-form">
+          <div class="panel-header panel-header-toggle">
+            <h2>Add or Edit Item</h2>
+            <div class="panel-header-actions">
+              <p>Tasks, meals, groceries, and money dates all live here.</p>
+              <button type="button" class="ghost panel-toggle" data-toggle-panel="planner-form" aria-expanded="false">Show</button>
+            </div>
+          </div>
+          <div class="panel-body">
+          <form id="item-form" class="item-form">
+            <input type="hidden" id="item-id" />
+            <label>
+              Type
+              <select id="item-type" required>
+                <option value="task">Task</option>
+                <option value="meal">Meal</option>
+                <option value="grocery">Grocery</option>
+                <option value="money">Money</option>
+              </select>
+            </label>
+            <label>
+              Title
+              <input id="item-title" required />
+            </label>
+            <label>
+              Date
+              <input id="item-date" type="date" required />
+            </label>
+            <div class="time-row">
+              <label>
+                Start
+                <input id="item-start-time" type="time" />
+              </label>
+              <label>
+                End
+                <input id="item-end-time" type="time" />
+              </label>
+            </div>
+            <label>
+              Notes
+              <textarea id="item-notes" rows="4"></textarea>
+            </label>
+            <label class="checkbox">
+              <input id="item-export" type="checkbox" />
+              Export this item to Google Calendar
+            </label>
+            <label class="checkbox">
+              <input id="item-done" type="checkbox" />
+              Mark as done/cancelled
+            </label>
+            <div class="form-actions">
+              <button type="submit">Save Item</button>
+              <button id="reset-button" type="button" class="ghost">Reset</button>
+            </div>
+          </form>
+          </div>
+        </section>
+
+        <section class="panel basket-panel is-collapsed" data-panel="basket">
+          <div class="panel-header panel-header-toggle">
+            <h2>Basket Recommendation</h2>
+            <div class="panel-header-actions">
+              <p>Turn the catalog into a one-store shopping recommendation.</p>
+              <button type="button" class="ghost panel-toggle" data-toggle-panel="basket" aria-expanded="false">Show</button>
+            </div>
+          </div>
+          <div class="panel-body">
+          <div class="basket-layout">
+            <form id="basket-form" class="item-form basket-form">
+              <label>
+                Basket Name
+                <input id="basket-name" value="Weekly Basket" />
+              </label>
+              <label>
+                Targets
+                <textarea id="basket-targets" rows="8" placeholder="One item per line&#10;bananas&#10;rice&#10;chicken breast"></textarea>
+              </label>
+              <div>
+                <h3>Current Basket</h3>
+                <div id="basket-target-list" class="basket-list"></div>
+              </div>
+              <label>
+                Notes
+                <textarea id="basket-notes" rows="3" placeholder="Optional notes for this basket"></textarea>
+              </label>
+              <div class="form-actions">
+                <button id="basket-generate" type="submit">Generate Recommendation</button>
+              </div>
+            </form>
+
+            <div class="basket-result">
+              <div class="basket-summary">
+                <p id="basket-store" class="basket-store">No recommendation yet.</p>
+                <p id="basket-total" class="basket-total"></p>
+              </div>
+              <div>
+                <h3>Selected Items</h3>
+                <div id="basket-selected" class="basket-list"></div>
+              </div>
+              <div>
+                <h3>Unresolved Targets</h3>
+                <div id="basket-unresolved" class="basket-list"></div>
+              </div>
+            </div>
+          </div>
+          </div>
+        </section>
+      </main>
+
+      <aside id="compare-drawer" class="compare-drawer is-hidden" aria-hidden="true">
+        <div class="compare-drawer-backdrop" data-close-compare></div>
+        <div class="compare-drawer-panel">
+          <div class="compare-drawer-head">
+            <div>
+              <p class="eyebrow">Comparison</p>
+              <h2 id="compare-title">Product Comparison</h2>
+            </div>
+            <button id="compare-close" type="button" class="ghost">Close</button>
+          </div>
+          <div id="compare-body" class="compare-drawer-body"></div>
+        </div>
+      </aside>
+
+      <aside id="shopping-list-drawer" class="compare-drawer is-hidden" aria-hidden="true">
+        <div class="compare-drawer-backdrop" data-close-shopping-list></div>
+        <div class="compare-drawer-panel">
+          <div class="compare-drawer-head">
+            <div>
+              <p class="eyebrow">Saved List</p>
+              <h2>Grocery List</h2>
+              <p class="meta">Saved items backed by real store products.</p>
+            </div>
+            <div class="drawer-head-actions">
+              <span id="shopping-list-count" class="sidebar-badge">0 items</span>
+              <button id="shopping-list-close" type="button" class="ghost">Close</button>
+            </div>
+          </div>
+          <div id="shopping-list" class="shopping-list"></div>
+        </div>
+      </aside>
+    </div>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+  </html>

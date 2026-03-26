@@ -1,0 +1,49 @@
+{
+  "events": [
+    {
+      "id": "rent",
+      "title": "Bill: Rent",
+      "calendar": "money",
+      "schedule": {
+        "type": "monthly",
+        "day": 1
+      },
+      "description": "Replace with your rent due date and reminder cadence.",
+      "reminders": [
+        10080,
+        2880
+      ]
+    },
+    {
+      "id": "payday",
+      "title": "Payday",
+      "calendar": "money",
+      "schedule": {
+        "type": "biweekly",
+        "anchorDate": "2026-03-27"
+      },
+      "description": "Anchor this to a known payday and adjust reminders if needed.",
+      "reminders": [
+        540
+      ]
+    },
+    {
+      "id": "weekly-review",
+      "title": "Weekly Review",
+      "calendar": "weekly_review",
+      "schedule": {
+        "type": "weekly",
+        "weekday": 0
+      },
+      "time": {
+        "start": "18:00",
+        "end": "18:45"
+      },
+      "description": "Review the coming week, meal plan, groceries, and bills.",
+      "reminders": [
+        120
+      ]
+    }
+  ]
+}
+

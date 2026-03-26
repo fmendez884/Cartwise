@@ -1,0 +1,48 @@
+{
+  "essentials": {
+    "label": "ALDI Essentials",
+    "description": "Baseline staples for proving the real-product crawl path.",
+    "urls": [
+      "https://shop.aldi.us/store/aldi/products/25720157-bananas-per-lb",
+      "https://shop.aldi.us/store/aldi/products/115095",
+      "https://shop.aldi.us/store/aldi/products/20182512-friendly-farms-whole-milk-toasted-coconut-vanilla-greek-yogurt-4-ct",
+      "https://shop.aldi.us/store/aldi/products/19546425-friendly-farms-organic-2-milk-64-fl-oz"
+    ]
+  },
+  "produce": {
+    "label": "Produce",
+    "description": "Fresh produce starter crawl.",
+    "urls": [
+      "https://shop.aldi.us/store/aldi/products/25720157-bananas-per-lb",
+      "https://shop.aldi.us/store/aldi/products/24735193",
+      "https://shop.aldi.us/store/aldi/products/17771057"
+    ]
+  },
+  "dairy": {
+    "label": "Dairy & Eggs",
+    "description": "Dairy, eggs, yogurt, and sliced cheese.",
+    "urls": [
+      "https://shop.aldi.us/store/aldi/products/115095",
+      "https://shop.aldi.us/store/aldi/products/20182512-friendly-farms-whole-milk-toasted-coconut-vanilla-greek-yogurt-4-ct",
+      "https://shop.aldi.us/store/aldi/products/19546425-friendly-farms-organic-2-milk-64-fl-oz",
+      "https://shop.aldi.us/store/aldi/products/19335030",
+      "https://shop.aldi.us/store/aldi/products/19638623"
+    ]
+  },
+  "protein": {
+    "label": "Protein",
+    "description": "Chicken and canned protein starter crawl.",
+    "urls": [
+      "https://shop.aldi.us/store/aldi/products/19270461",
+      "https://shop.aldi.us/store/aldi/products/19879641-brookdale-chicken-breast-extra-lean-white-premium-chunk-with-rib-meat-in-water-12-5-oz"
+    ]
+  },
+  "pantry": {
+    "label": "Pantry",
+    "description": "Rice and breakfast pantry items.",
+    "urls": [
+      "https://shop.aldi.us/store/aldi/products/26828091-simply-nature-organic-tricolor-legume-rice-10-58-oz",
+      "https://shop.aldi.us/store/aldi/products/25667615-honey-bunches-of-oats-cereal-strawberries-11-oz"
+    ]
+  }
+}

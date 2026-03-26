@@ -1,0 +1,6 @@
+.env
+data/runtime/
+data/google/
+node_modules/
+sync-service/.env
+

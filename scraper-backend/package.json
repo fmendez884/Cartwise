@@ -1,0 +1,19 @@
+{
+  "name": "scraper-backend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Storefront scraping backend for personal-planner",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "cheerio": "^1.2.0",
+    "puppeteer-core": "^24.40.0"
+  }
+}
